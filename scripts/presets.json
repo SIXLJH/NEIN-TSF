@@ -1,0 +1,98 @@
+{
+  "allowed_horizons": [
+    96
+  ],
+  "aliases": {},
+  "defaults": {
+    "lookback": 720,
+    "horizons": [
+      96
+    ],
+    "seeds": [
+      2024
+    ],
+    "recipe": "fdrp_chbe_spe",
+    "protocol_version": "nein-tsf-multidataset-v1",
+    "data": {
+      "label_len": 48,
+      "storage": "lazy",
+      "split": {
+        "kind": "fraction",
+        "train": 0.7,
+        "test": 0.2
+      }
+    },
+    "light_bridge": {
+      "enabled": true,
+      "variant": "ett_extended",
+      "interaction_mode": "bridge_hybrid",
+      "patch_len": 24,
+      "hidden_dim": 64,
+      "output_patches": 8,
+      "heads": 4,
+      "ia_layers": 1,
+      "ca_layers": 0,
+      "period_window": 6,
+      "attn_dropout": 0.05,
+      "dropout": 0,
+      "stable_qk_detach": false,
+      "global_context_sampling": false
+    },
+    "training_overrides": {
+      "evidence": {
+        "evaluation_batch_size": 128,
+        "numeric_policy": "legacy_fp16_finite_roundtrip_fp32_overflow_v1"
+      }
+    }
+  },
+  "data_profiles": {
+    "ett": {
+      "channel_count": 7,
+      "expected_columns": [
+        "HUFL",
+        "HULL",
+        "MUFL",
+        "MULL",
+        "LUFL",
+        "LULL",
+        "OT"
+      ],
+      "subdirectories": [
+        "ETT-small",
+        "ETT",
+        "ett-small"
+      ]
+    },
+    "ett_hour": {
+      "split": {
+        "kind": "fixed",
+        "bounds": [
+          8640,
+          11520,
+          14400
+        ]
+      }
+    }
+  },
+  "datasets": {
+    "ETTh1": {
+      "data_profiles": [
+        "ett",
+        "ett_hour"
+      ],
+      "data": {
+        "filenames": [
+          "ETTh1.csv"
+        ],
+        "storage": "eager_time_major"
+      },
+      "protocol_version": "nein-tsf-etth1-v1",
+      "training_overrides": {
+        "evidence": {
+          "evaluation_batch_size": 256,
+          "numeric_policy": "legacy_fp16_strict"
+        }
+      }
+    }
+  }
+}

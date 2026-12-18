@@ -1,0 +1,113 @@
+{
+  "method_name": "NEIN-TSF",
+  "model": {
+    "hid_dim": 16,
+    "use_revin": true
+  },
+  "pretraining": {
+    "variant": "rank",
+    "epochs": 30,
+    "anchor_epochs": 8,
+    "batch_size": 32,
+    "anchor_lr": 0.001,
+    "main_lr": 0.0003,
+    "tagger_lr": 0.001,
+    "weight_decay": 0.0001,
+    "rho": 1.1,
+    "patch_len": 16,
+    "tagger_hidden_dim": 48,
+    "horizon_bins": 4,
+    "tagger_warmup_epochs": 3,
+    "clean_forecast_weight": 0.5,
+    "localization_weight": 0.2,
+    "clean_negative_weight": 0.25,
+    "ranking_weight": 0.1,
+    "oracle_context_repair_weight": 0.25,
+    "damage_guided_weight": 0.1,
+    "diagnostic_samples": 1024,
+    "corruption_clean_probability": 0.15,
+    "corruption_channel_probability": 0.45,
+    "corruption_mild_range": [
+      0.1,
+      0.3
+    ],
+    "corruption_severe_range": [
+      0.45,
+      0.9
+    ]
+  },
+  "base_training": {
+    "epochs": 160,
+    "batch_size": 32,
+    "lr": 0.000001,
+    "weight_decay": 0.0001,
+    "positive_loss_weight": 0.9,
+    "positive_window_size": 11,
+    "positive_mix_alpha": 0.95,
+    "adversarial_epsilon": 0.2,
+    "adversarial_clip": 1,
+    "clean_second_weight": 0.1,
+    "adversarial_second_weight": 0.8,
+    "mse_start_epoch": 65,
+    "grad_clip_norm": 1,
+    "probe_blocks": 4,
+    "probe_size": 96,
+    "probe_every": 5,
+    "rho_candidates": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.8,
+      1.1
+    ],
+    "taylor_tolerance": 0.12,
+    "rho_ema": 0.7,
+    "exploration_hold_epoch": 20,
+    "exploration_end_epoch": 65,
+    "early_stopping_patience": null,
+    "selection_metric": "validation_mse"
+  },
+  "evidence": {
+    "epochs": 160,
+    "batch_size": 128,
+    "feature_batch_size": 128,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "patience": 45,
+    "retrieval_context": 32,
+    "retrieval_stride": 8,
+    "retrieval_topk": 4,
+    "retrieval_temperature": 0.3,
+    "retrieval_distance_scale": 0.75,
+    "retrieval_dispersion_scale": 1.5,
+    "periodic_lags": [
+      24,
+      48,
+      96,
+      168
+    ],
+    "trend_window": 24,
+    "hidden_dim": 32,
+    "channel_embedding_dim": 4,
+    "max_residual_scale": 0.3,
+    "supervised_mse_weight": 0.85,
+    "supervised_mae_weight": 0.15,
+    "benefit_extra_weight": 0.5,
+    "no_harm_weight": 0.02,
+    "conservative_weight": 0.01,
+    "gradient_clip_norm": 1
+  },
+  "validation_selection": {
+    "calibration_origins": 512,
+    "forward_selection_origins": 512,
+    "alpha_min": 0.5,
+    "alpha_max": 1.1,
+    "families": [
+      "spe",
+      "scalar",
+      "horizon"
+    ],
+    "selection_uses_test": false
+  }
+}

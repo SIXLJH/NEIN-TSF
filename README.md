@@ -1,2 +1,33 @@
-# NEIN-TSF
-[ICLR 2027] Official implementation of "NEIN-TSF: Not Every Irregularity Is Noise in Time-Series Forecasting".
+# NEIN-TSF: Not Every Irregularity is Noise in Time-Series Forecasting
+
+**ICLR 2027** · Hua Wang, Jinghao Lu, Fan Zhang
+
+[![NEIN-TSF](figures/NEIN-TSF.png)](figures/NEIN-TSF.png)
+
+## Installation
+
+```bash
+git clone https://github.com/SIXLJH/NEIN-TSF.git
+cd NEIN-TSF
+conda create -n nein-tsf python=3.10 -y
+conda activate nein-tsf
+python -m pip install -r requirements.txt
+```
+
+## ETTh1 · 720 → 96
+
+Save [ETTh1.csv](https://raw.githubusercontent.com/zhouhaoyi/ETDataset/main/ETT-small/ETTh1.csv) in `dataset/`.
+
+**Linux**
+
+```bash
+bash scripts/linux/run_etth1.sh
+```
+
+**Windows**
+
+```bat
+.\scripts\windows\run_etth1.bat
+```
+
+Results: `runs/<run_id>/metrics.csv` and `runs/<run_id>/experiments.txt`.
