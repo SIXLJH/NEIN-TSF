@@ -1,5 +1,10 @@
 # NEIN-TSF: Not Every Irregularity is Noise in Time-Series Forecasting
 
+> [!IMPORTANT]
+> 🎉 **Happy New Year 2027!** Wishing everyone a wonderful year filled with happiness, success, and exciting research breakthroughs!
+>
+> 🚀 **Code Release:** The complete implementation of NEIN-TSF will be publicly released before February 6, 2027 (Chinese New Year). Stay tuned!
+
 **ICLR 2027** · Hua Wang, Jinghao Lu, Fan Zhang
 
 [![NEIN-TSF](figures/NEIN-TSF.png)](figures/NEIN-TSF.png)
